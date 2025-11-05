@@ -91,6 +91,9 @@ function AdminTherapyContentEditor() {
     if (!contentData) {
       setContentData(getDefaultContentForType(therapyType));
     }
+    if (therapyType !== 'cbt_thought_records' && activeTab === 'content') {
+      setActiveTab('general');
+    }
   }, [therapyType]);
 
   const handleSaveGeneral = () => {
@@ -217,7 +220,7 @@ function AdminTherapyContentEditor() {
           <div className="flex border-b border-gray-700">
             <button
               onClick={() => setActiveTab('general')}
-              className={`flex-1 px-6 py-4 font-semibold transition-colors ${
+              className={`${therapyType === 'cbt_thought_records' ? 'flex-1' : 'w-full'} px-6 py-4 font-semibold transition-colors ${
                 activeTab === 'general'
                   ? 'bg-gray-700 text-white border-b-2 border-blue-500'
                   : 'text-gray-400 hover:text-white hover:bg-gray-750'
@@ -225,16 +228,18 @@ function AdminTherapyContentEditor() {
             >
               General Settings
             </button>
-            <button
-              onClick={() => setActiveTab('content')}
-              className={`flex-1 px-6 py-4 font-semibold transition-colors ${
-                activeTab === 'content'
-                  ? 'bg-gray-700 text-white border-b-2 border-blue-500'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-750'
-              }`}
-            >
-              Therapy Flow Editor
-            </button>
+            {therapyType === 'cbt_thought_records' && (
+              <button
+                onClick={() => setActiveTab('content')}
+                className={`flex-1 px-6 py-4 font-semibold transition-colors ${
+                  activeTab === 'content'
+                    ? 'bg-gray-700 text-white border-b-2 border-blue-500'
+                    : 'text-gray-400 hover:text-white hover:bg-gray-750'
+                }`}
+              >
+                Therapy Flow Editor
+              </button>
+            )}
           </div>
 
           <div className="p-6">
